@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { Container, Nav, Navbar } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import Logo from "../../assets/logo/logo.png";
@@ -7,13 +7,15 @@ import "../../styles/HeaderStyle.css";
 const Header = () => {
   const [nav, setNav] = useState(false);
 
-  // Scroll Navbar
-  const changeValueOnScroll = () => {
-    const scrollValue = document?.documentElement?.scrollTop;
-    scrollValue > 100 ? setNav(true) : setNav(false);
-  };
+  useEffect(() => {
+    const changeValueOnScroll = () => {
+      setNav(document.documentElement.scrollTop > 100);
+    };
 
-  window.addEventListener("scroll", changeValueOnScroll);
+    window.addEventListener("scroll", changeValueOnScroll, { passive: true });
+    changeValueOnScroll();
+    return () => window.removeEventListener("scroll", changeValueOnScroll);
+  }, []);
 
   return (
     <header>
@@ -51,7 +53,7 @@ const Header = () => {
               </Nav.Link>
               <Nav.Link as={Link} to="/">
                 <div className="cart">
-                  <i class="bi bi-bag fs-5"></i>
+                  <i className="bi bi-bag fs-5" aria-hidden="true"></i>
                   <em className="roundpoint">2</em>
                 </div>
               </Nav.Link>
